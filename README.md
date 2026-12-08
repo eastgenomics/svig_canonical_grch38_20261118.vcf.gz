@@ -9,6 +9,18 @@ The released files are in DNAnexus project `004_261118_svig_msh6_custom_annotati
 | `svig_canonical_grch38_20261118.vcf.gz` | `file-JFyvx6043P6Qb2QXJ5Pxf28K` | `364f860deef5bff66c586a7bdea8acaa97f87f1c62601dd12d60614847c34087` |
 | `svig_canonical_grch38_20261118.vcf.gz.tbi` | `file-JFyvx7843P6gF19j3kbzpYBf` | `39289ed37d588729761fc2e45ee8a81e0d21434990c288ab2c4bc3a092806402` |
 
+## Build script
+
+`build_svig_vcf_vv.py` builds the VCF and index. It is byte-identical to the copy on DNAnexus (`file-JGFGkZ843P6jXpyKb2J42Pyj`, SHA-256 `01853da2a514724cf89f92dea1bdc72ff0146c4d84f897986cf4cfab127034df`).
+
+It reads:
+- the exported sheet;
+- `svig_curation_20261118.tsv`;
+- the RefSeq RS_2024_08 GFF and assembly report;
+- the saved VariantValidator responses in `rest/variantvalidator/`.
+
+It does not read the NPM1 table. The 29 NPM1 types are written into curation row 99.
+
 ## Provenance by code
 
 `rebuild_svig_resource_20261207_1515.sh` rebuilds the VCF and index from their source inputs and checks that the result is byte-identical to the released files.

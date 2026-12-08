@@ -23,7 +23,7 @@ It does not read the NPM1 table. The 29 NPM1 types are written into curation row
 
 ## Provenance by code
 
-`rebuild_svig_resource_20261207_1515.sh` rebuilds the VCF and index from their source inputs and checks that the result is byte-identical to the released files.
+`rebuild_svig_resource_20261208.sh` rebuilds the VCF and index from their source inputs and checks that the result is byte-identical to the released files.
 
 It downloads every input by file ID from `/svig_build_inputs/` in the same project:
 
@@ -31,11 +31,8 @@ It downloads every input by file ID from `/svig_build_inputs/` in the same proje
 |---|---|---|
 | `Cancer analysis additional information v5.4.2.xlsx` | `file-JGFGkXj43P6kQBjk3b10jP8x` | GEL source list |
 | `svig_curation_20261118.tsv` | `file-JGFGkYQ43P6k7zFZFV8gqf65` | curated splits and corrections |
-| `alpermann_2016_npm1_supplement_20261118.pdf` | `file-JGFGkYj43P6j5GKbv1YG8vG0` | NPM1 types (Alpermann et al. 2016) |
 | `svig_variantvalidator_responses_20261207.tar.gz` | `file-JGFGkZ043P6Yz1z4qZv6ZXp9` | saved VariantValidator responses (225 files) |
-| `build_svig_vcf_vv.py` | `file-JGFGkZ843P6jXpyKb2J42Pyj` | build script |
-| `check_npm1_types.py` | `file-JGFGkZQ43P6zVyQj3PKy89VX` | NPM1 script |
-| `npm1_alpermann_types_20261118.tsv` | `file-JGFGkjQ43P6Q4X7V8FVY07v7` | cited NPM1 table, used only for comparison |
+| `build_svig_vcf_vv.py` | `file-JGFGkZ843P6jXpyKb2J42Pyj` | build script (same as in this repo) |
 
 RefSeq RS_2024_08 (GFF and assembly report) is downloaded from NCBI and checked against NCBI's MD5 file.
 
@@ -43,23 +40,22 @@ The script runs these steps:
 1. Download the inputs and print their SHA-256s.
 2. Download RefSeq RS_2024_08 and check the MD5s.
 3. Export the `SVIG_CANONICAL_VARIANT_LIST` tab of the workbook.
-4. Regenerate the NPM1 table and `cmp` it with the cited one.
-5. Build the VCF and index.
-6. Download the released files and `cmp` them with the rebuild.
+4. Build the VCF and index.
+5. Download the released files and `cmp` them with the rebuild.
 
 VariantValidator is not queried again: its saved responses are an input.
 
 ### Run
 
 ```bash
-O=$(mktemp -d) && bash rebuild_svig_resource_20261207_1515.sh $O 2>&1 | grep -v HTTPS_PROXY | tee rebuild.log
+O=$(mktemp -d) && bash rebuild_svig_resource_20261208.sh $O 2>&1 | grep -v HTTPS_PROXY | tee rebuild.log
 ```
 
 The script needs:
-- bcftools/tabix 1.24 and `pdftotext`;
+- bcftools/tabix 1.24;
 - a Python venv at `~/claude/.venv` with `openpyxl` and `dxpy`, logged in to DNAnexus;
 - network access to `ftp.ncbi.nlm.nih.gov` and DNAnexus.
 
-`svig_rebuild_20261207_1515.log` is the run from 2026-12-07. It ends with `IDENTICAL: rebuilt VCF and index match DNAnexus byte for byte`.
+`svig_rebuild_20261208.log` is the run from 2026-12-08. It ends with `IDENTICAL: rebuilt VCF and index match DNAnexus byte for byte`.
 
 Documentation: Confluence page `svig_canonical_grch38_20261118.vcf.gz` (DV space), test T6.

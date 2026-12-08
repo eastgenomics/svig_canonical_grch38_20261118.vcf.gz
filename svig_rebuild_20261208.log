@@ -2,20 +2,18 @@
 225
 84d741f2dd4ae3edec86cc70ff1bd422c85b9e806e38212e4c362c72a334854d  ../Cancer analysis additional information v5.4.2.xlsx
 d96f7f6939889b76cdac1346fbcfb5ab7f715bcb50eb25796a522e1b39e11313  svig_curation_20261118.tsv
-c6875f494ce3c37d0722e46c8cf759e4e9c49963ab1c1e276ecd30dd296a2be5  alpermann_2016_npm1_supplement_20261118.pdf
+01853da2a514724cf89f92dea1bdc72ff0146c4d84f897986cf4cfab127034df  build_svig_vcf_vv.py
 == 2. Download RefSeq RS_2024_08 and check the MD5s
 ./GCF_000001405.40_GRCh38.p14_assembly_report.txt: OK
 ./GCF_000001405.40_GRCh38.p14_genomic.gff.gz: OK
 == 3. Export the SVIG tab of the workbook
 161
-== 4. NPM1 types: VariantValidator protein for each Alpermann 2016 type
-npm1 table identical to the cited one
-== 5. Build the VCF and index
-Writing to /tmp/claude-1000/bcftools.fJPnWE
+== 4. Build the VCF and index
+Writing to /tmp/claude-1000/bcftools.fhuBce
 Merging 1 temporary files
 Done
 Cleaning
-== 6. Compare with the released files on DNAnexus
+== 5. Compare with the released files on DNAnexus
 364f860deef5bff66c586a7bdea8acaa97f87f1c62601dd12d60614847c34087  svig_canonical_grch38_20261118.vcf.gz
 39289ed37d588729761fc2e45ee8a81e0d21434990c288ab2c4bc3a092806402  svig_canonical_grch38_20261118.vcf.gz.tbi
 364f860deef5bff66c586a7bdea8acaa97f87f1c62601dd12d60614847c34087  dnanexus/svig_canonical_grch38_20261118.vcf.gz
